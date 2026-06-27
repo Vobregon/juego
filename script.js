@@ -28,6 +28,8 @@ function verificarIntento(){
      return;
 }
 
+ 
+
 
 intentos++;
 
@@ -77,3 +79,19 @@ function reiniciarJuego(){
 
 btnAdivinar.addEventListener("click", verificarIntento);
 btnReiniciar.addEventListener("click", reiniciarJuego);
+/*
+// Suponiendo que tienes un input con id="miInput"
+document.getElementById("miInput").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault(); // Evita que la página se recargue si está en un formulario
+        miFuncionDelBoton(); // Llama a tu función aquí
+    }
+});
+*/
+inputIntento.addEventListener("keydown", function(event) {
+  // Verificamos si la tecla presionada es Enter y si el botón adivinar no está desactivado
+  if (event.key === "Enter" && !btnAdivinar.disabled) {
+    event.preventDefault(); // Evita que si está dentro de un formulario se recargue la página
+    verificarIntento();     // Ejecuta tu función
+  }
+});
