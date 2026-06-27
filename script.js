@@ -8,6 +8,8 @@ const tarjeta = document.getElementById('game-card');
 
 console.log("Elementos encontrados:", inputIntento, btnAdivinar, mensaje);
 
+
+
 function mostrarMensaje(texto, color){
 mensaje.textContent = texto;
 mensaje.style.color = color;
@@ -20,6 +22,19 @@ let intentos = 0;
 let historialIntentos = [];
 
 console.log("(DEBUG) Numero Secreto:", numeroSecreto);
+
+function obtenerPista(inputIntento, numeroSecreto) {
+    let diferencia = Math.abs(inputIntento - numeroSecreto);
+
+    if (diferencia <= 5) {
+        return ' (¡Muy cerca! 🔥)';
+    } else if (diferencia <= 15) {
+        return ' (Caliente 🌤️)';
+    } else {
+        return ' (Frío ❄️)';
+    }
+}
+
 
 function verificarIntento(){
   let valor = Number(inputIntento.value);
@@ -38,6 +53,7 @@ historialIntentos.push(valor);
 historial.textContent = "Historial : " + historialIntentos.join(", ");
 
 
+let pista = obtenerPista(valor, numeroSecreto);
 
 if(valor === numeroSecreto){
   mostrarMensaje(" !Correcto! Era el" + numeroSecreto, '#00ff88');
@@ -48,9 +64,10 @@ if(valor === numeroSecreto){
 
  
 } else if (valor > numeroSecreto){
-  mostrarMensaje("⚠️ Muy alto intenta mas bajo", "#ff6b6b")
+  mostrarMensaje("⚠️ Muy alto intenta mas bajo" + pista, "#ff6b6b")
+
 } else{
-  mostrarMensaje("⚠️ Muy bajo, intenta mas alto", "#4ecdc4")
+  mostrarMensaje("⚠️ Muy bajo, intenta mas alto" + pista, "#4ecdc4")
 }
 inputIntento.value = "";
 inputIntento.focus();
@@ -63,7 +80,7 @@ function reiniciarJuego(){
   historialIntentos = [];
   contador.textContent = "Intentos : 0";
   historial.textContent = "Historial : ";
-  mostrarMensaje(" ..!Nuevo juego Adivina el numero ..", "#e94560");
+  mostrarMensaje("🎯​ ..!Nuevo juego Adivina el numero ..", "#e94560");
 
   btnAdivinar.disabled = false;
   btnReiniciar.style.display = "none";
@@ -85,7 +102,7 @@ document.getElementById("miInput").addEventListener("keypress", function(event) 
     if (event.key === "Enter") {
         event.preventDefault(); // Evita que la página se recargue si está en un formulario
         miFuncionDelBoton(); // Llama a tu función aquí
-    }
+    }​
 });
 */
 inputIntento.addEventListener("keydown", function(event) {
